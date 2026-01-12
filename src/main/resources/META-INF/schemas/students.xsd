@@ -1,0 +1,76 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="https://spring.io/guides/studentws"
+           targetNamespace="https://spring.io/guides/studentws"
+           elementFormDefault="qualified">
+
+    <!-- Student -->
+    <xs:complexType name="student">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="moyenne" type="xs:double"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- getSize -->
+    <xs:element name="getSizeRequest"/>
+    <xs:element name="getSizeResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="size" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- getMoyenne -->
+    <xs:element name="getMoyenneRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nom" type="xs:string"/>
+                <xs:element name="prenom" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getMoyenneResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="moyenne" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- createStudent -->
+    <xs:element name="createStudentRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nom" type="xs:string"/>
+                <xs:element name="prenom" type="xs:string"/>
+                <xs:element name="moyenne" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="createStudentResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- getAllStudents -->
+    <xs:element name="getStudentsRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="getStudentsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="student" type="tns:student"
+                            minOccurs= "0"
+                            maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
